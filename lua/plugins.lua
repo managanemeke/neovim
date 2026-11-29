@@ -175,6 +175,17 @@ return require('packer').startup(function(use)
     branch = "v2",
   })
 
+  use({
+    'ydkulks/speedster.nvim',
+    config = function()
+      local config = require('speedster.config')
+      config.setup({
+        num_char = 60,
+        symbols = 2,
+      })
+    end
+  })
+
   ---
 
 end)
