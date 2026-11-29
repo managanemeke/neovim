@@ -66,6 +66,14 @@ vim.keymap.set(
   end,
   { desc = 'search: string' }
 )
+vim.keymap.set(
+  'v',
+  '<leader>sb',
+  function()
+    require("fzf-lua").grep_visual()
+  end,
+  { desc = "search: block" }
+)
 
 ---
 
