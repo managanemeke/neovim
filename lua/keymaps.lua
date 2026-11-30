@@ -185,7 +185,7 @@ vim.keymap.set(
 
 vim.keymap.set(
   'i',
-  '<c-cr>',
+  '<c-l>',
   function()
     if cmp.visible() then
       cmp.confirm({ select = true })
