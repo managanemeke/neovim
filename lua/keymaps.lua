@@ -60,19 +60,19 @@ vim.keymap.set(
 )
 vim.keymap.set(
   'n',
-  '<leader>ss',
+  '<leader>st',
   function()
     require('fzf-lua').live_grep()
   end,
-  { desc = 'search: string' }
+  { desc = 'search: text' }
 )
 vim.keymap.set(
   'v',
-  '<leader>sb',
+  '<leader>sst',
   function()
     require("fzf-lua").grep_visual()
   end,
-  { desc = "search: block" }
+  { desc = "search: selected text" }
 )
 
 ---
