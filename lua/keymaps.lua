@@ -183,6 +183,7 @@ vim.keymap.set(
 
 --- complete
 
+local cmp = require('cmp')
 vim.keymap.set(
   'i',
   '<c-l>',
