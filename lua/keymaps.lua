@@ -193,8 +193,7 @@ vim.keymap.set(
   end,
   {
     desc = 'complete: select',
-    expr = true,
-    remap = true,
+    noremap = true,
   }
 )
 
