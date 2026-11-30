@@ -181,6 +181,25 @@ vim.keymap.set(
 
 ---
 
+--- complete
+
+vim.keymap.set(
+  'i',
+  '<C-<leader>>',
+  function()
+    if cmp.visible() then
+      cmp.confirm({ select = true })
+    end
+  end,
+  {
+    desc = 'complete: select',
+    expr = true,
+    remap = true,
+  }
+)
+
+---
+
 --- common
 
 vim.keymap.set(
