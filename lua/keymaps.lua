@@ -193,7 +193,50 @@ vim.keymap.set(
     end
   end,
   {
-    desc = 'complete: select',
+    desc = 'complete: right',
+    noremap = true,
+  }
+)
+vim.keymap.set(
+  'i',
+  '<c-j>',
+  function()
+    if cmp.visible() then
+      cmp.select_next_item({
+        behavior = cmp.SelectBehavior.Select,
+      })
+    end
+  end,
+  {
+    desc = 'complete: down',
+    noremap = true,
+  }
+)
+vim.keymap.set(
+  'i',
+  '<c-k>',
+  function()
+    if cmp.visible() then
+      cmp.select_prev_item({
+        behavior = cmp.SelectBehavior.Select,
+      })
+    end
+  end,
+  {
+    desc = 'complete: up',
+    noremap = true,
+  }
+)
+vim.keymap.set(
+  'i',
+  '<c-q>',
+  function()
+    if cmp.visible() then
+      cmp.abort()
+    end
+  end,
+  {
+    desc = 'complete: quit',
     noremap = true,
   }
 )
