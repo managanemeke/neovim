@@ -74,6 +74,17 @@ vim.keymap.set(
   end,
   { desc = "search: selected text" }
 )
+vim.keymap.set(
+  'v',
+  '<leader>ssf',
+  function()
+    local selection = vim.fn.getreg("v")
+    require("fzf-lua").files({
+      search = selection,
+    })
+  end,
+  { desc = "search: selected file" }
+)
 
 ---
 
