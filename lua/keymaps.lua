@@ -74,28 +74,29 @@ vim.keymap.set(
   end,
   { desc = "search: selected text" }
 )
+
+
+local function visual_mode_leave()
+  vim.cmd("normal! \27")
+end
+local function visual_mode_selected()
+  local position_start = vim.fn.getpos("v")
+  local position_end   = vim.fn.getpos(".")
+  local lines = vim.fn.getregion(
+    position_start,
+    position_end,
+    { type = vim.fn.mode() }
+  )
+  local text = table.concat(lines, "\n")
+  visual_mode_leave()
+  return text
+end
 vim.keymap.set(
   'v',
   '<leader>ssf',
   function()
-    local ok, utils = pcall(
-      require,
-      "fzf-lua.utils"
-    )
-    if not ok then
-      vim.notify(
-        "fzf-lua.utils not found",
-        vim.log.levels.ERROR
-      )
-      return
-    end
-    local selection = utils.get_visual_selection()
-    if not selection or selection == "" then
-      return
-    end
-
     require("fzf-lua").files({
-      search = selection,
+      search = visual_mode_selected(),
     })
   end,
   { desc = "search: selected file" }
