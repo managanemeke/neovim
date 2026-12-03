@@ -78,8 +78,22 @@ vim.keymap.set(
   'v',
   '<leader>ssf',
   function()
-    vim.cmd('noau normal! "vy"')
-    local selection = vim.fn.getreg("v")
+    local ok, utils = pcall(
+      require,
+      "fzf-lua.utils"
+    )
+    if not ok then
+      vim.notify(
+        "fzf-lua.utils not found",
+        vim.log.levels.ERROR
+      )
+      return
+    end
+    local selection = utils.get_visual_selection()
+    if not selection or selection == "" then
+      return
+    end
+
     require("fzf-lua").files({
       search = selection,
     })
