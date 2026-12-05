@@ -96,7 +96,9 @@ vim.keymap.set(
   '<leader>ssf',
   function()
     require("fzf-lua").files({
-      search = visual_mode_selected(),
+      fzf_opts = {
+        ['--query'] = visual_mode_selected(),
+      },
     })
   end,
   { desc = "search: selected file" }
