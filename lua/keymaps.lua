@@ -223,7 +223,6 @@ vim.keymap.set(
   end,
   {
     desc = 'complete: right',
-    noremap = true,
   }
 )
 vim.keymap.set(
@@ -238,7 +237,6 @@ vim.keymap.set(
   end,
   {
     desc = 'complete: down',
-    noremap = true,
   }
 )
 vim.keymap.set(
@@ -253,7 +251,6 @@ vim.keymap.set(
   end,
   {
     desc = 'complete: up',
-    noremap = true,
   }
 )
 vim.keymap.set(
@@ -266,7 +263,6 @@ vim.keymap.set(
   end,
   {
     desc = 'complete: quit',
-    noremap = true,
   }
 )
 
