@@ -52,6 +52,14 @@ vim.keymap.set(
 
 vim.keymap.set(
   'n',
+  '<leader>sc',
+  function()
+    require("fzf-lua").git_commits()
+  end,
+  { desc = "search: commit" }
+)
+vim.keymap.set(
+  'n',
   '<leader>sf',
   function()
     require('fzf-lua').files()
