@@ -28,6 +28,21 @@ vim.lsp.config('pylsp', {
 })
 vim.lsp.enable('pylsp')
 
+local lspconfig = require('lspconfig')
+local on_attach = function(client, bufnr)
+  vim.keymap.set(
+    'n', '<leader>ngd',
+    vim.lsp.buf.definition,
+    {
+      buffer = bufnr,
+      desc = "Navigate: Go to Definition",
+    }
+  )
+end
+lspconfig.pylsp.setup({
+  on_attach = on_attach,
+})
+
 ---
 
 --- cmp
