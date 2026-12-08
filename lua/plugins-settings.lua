@@ -12,6 +12,24 @@ require("mason").setup({
 
 ---
 
+--- lsp
+
+vim.lsp.config('pylsp', {
+  cmd = { 'pylsp' },
+  filetypes = { 'python' },
+  root_markers = {
+    'pyproject.toml',
+    'setup.py',
+    'setup.cfg',
+    'requirements.txt',
+    'Pipfile',
+    '.git',
+  },
+})
+vim.lsp.enable('pylsp')
+
+---
+
 --- cmp
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
