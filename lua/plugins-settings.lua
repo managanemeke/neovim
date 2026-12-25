@@ -40,33 +40,6 @@ vim.lsp.config('pylsp', {
 })
 vim.lsp.enable('pylsp')
 
-vim.lsp.config('volt_lsp', {
-  cmd = { 'volt-lsp' },
-  filetypes = {
-    'typescript',
-    'javascript',
-    'typescriptreact',
-    'javascriptreact',
-    'json',
-  },
-  root_markers = {
-    'package.json',
-    'tsconfig.json',
-    '.git',
-  },
-  single_file_support = true,
-  on_error = function(code, err)
-    if code == vim.lsp.client_errors.INVALID_SERVER_MESSAGE then
-      return
-    end
-    vim.notify(
-      vim.inspect(err),
-      vim.log.levels.ERROR
-    )
-  end,
-})
-vim.lsp.enable('volt_lsp')
-
 ---
 
 --- cmp
