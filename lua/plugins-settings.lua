@@ -40,6 +40,24 @@ vim.lsp.config('pylsp', {
 })
 vim.lsp.enable('pylsp')
 
+vim.lsp.config('volt_lsp', {
+  cmd = { 'volt-lsp' },
+  filetypes = {
+    'typescript',
+    'javascript',
+    'typescriptreact',
+    'javascriptreact',
+    'json',
+  },
+  root_markers = {
+    'package.json',
+    'tsconfig.json',
+    '.git',
+  },
+  single_file_support = true,
+})
+vim.lsp.enable('volt_lsp')
+
 ---
 
 --- cmp
