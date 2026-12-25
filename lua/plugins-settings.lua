@@ -40,6 +40,25 @@ vim.lsp.config('pylsp', {
 })
 vim.lsp.enable('pylsp')
 
+vim.lsp.config('ts_ls', {
+  cmd = {
+    'typescript-language-server',
+    '--stdio',
+  },
+  filetypes = {
+    'typescript',
+    'javascript',
+    'typescriptreact',
+    'javascriptreact',
+  },
+  root_markers = {
+    'package.json',
+    'tsconfig.json',
+    '.git',
+  },
+})
+vim.lsp.enable('ts_ls')
+
 ---
 
 --- cmp
