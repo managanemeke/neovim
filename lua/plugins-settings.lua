@@ -55,6 +55,15 @@ vim.lsp.config('volt_lsp', {
     '.git',
   },
   single_file_support = true,
+  on_error = function(code, err)
+    if code == vim.lsp.client_errors.INVALID_SERVER_MESSAGE then
+      return
+    end
+    vim.notify(
+      vim.inspect(err),
+      vim.log.levels.ERROR
+    )
+  end,
 })
 vim.lsp.enable('volt_lsp')
 
